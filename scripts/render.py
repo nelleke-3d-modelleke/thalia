@@ -88,7 +88,7 @@ def obj(naam,v,f,k,mats=None,attr=None):
     if attr is not None: at=me.attributes.new('pand','FLOAT','FACE'); at.data.foreach_set('value',np.asarray(attr,np.float32))
     for m in (mats if mats is not None else [np.eye(4)]): o=bpy.data.objects.new(naam,me); o.matrix_world=Matrix(np.asarray(m).tolist()); sc.collection.objects.link(o)
     return me
-Z=np.load(R+'/renders/scene.npz'); ROND=('Lantaarn','kolom','Kolom','Regenpijp','Vorsten','borstbeeld','Rozet','Luifelkolom','stijl','Schoorsteenpot','archivolt')
+Z=np.load(R+'/renders/scene.npz'); ROND=('Lantaarn','kolom','Kolom','Regenpijp','Vorsten','borstbeeld','Rozet','Luifelkolom','stijl','Schoorsteenpot','archivolt','tak','krans','palmet','ornament','planten','kap')
 for i,(naam,k) in enumerate(json.loads(str(Z['meta']))):
     v,f=Z['v%d'%i]/1000,Z['f%d'%i]
     if not len(f): continue
@@ -130,7 +130,7 @@ if not A.kaal:
             t=i*2.4; el=g.uniform(.45,1.3); L=g.uniform(5.2,7.6)*s; m=np.array([x+math.cos(t)*L*.42*math.cos(el),y+math.sin(t)*L*.42*math.cos(el),z+5+L*.42*math.sin(el)]); e=np.array([x+math.cos(t)*L*math.cos(el),y+math.sin(t)*L*math.cos(el),z+5.4+L*math.sin(el)]); st+=[tak((x,y,z+4.9),m,.2*s,.12*s,10),tak(m,e,.12*s,.03,8)]
             for k in range(4): q=e+g.normal(size=3)*1.4; st.append(tak(m+(e-m)*g.uniform(.3,.9),q,.04,.012,5)); C.append((*q,1.4))
         v,f=samen(st); obj('plataan takken',v,f,'plataan'); v,f=blaadjes(C,n,.105); obj('plataan blad',v,f,'blad2')
-    if not A.vrij: plataan(16.73,-8.7,.28,1.,34000,3); plataan(-25,-16,0,1.1,34000,5); plataan(27,-32,0,1.05,30000,8) if A.camera!='foto1962' else None
+    if not A.vrij: plataan(15.32,-7.42,.38,1.,34000,3); plataan(-25,-16,0,1.1,34000,5); plataan(27,-32,0,1.05,30000,8) if A.camera!='foto1962' else None
     boom('boom achter',10.,3.8,[rot(.4,1.,-30,-34,0),rot(2.2,.9,-14,-44,0),rot(1.,1.1,14,-47,0),rot(3.,.8,33,-8,0)],'blad',30000,.12)
     for x0,x1,y in((-22.5,-15,-3.0),(-9.6,-7.4,-1.0),(20.5,23,1.0)): haagje(x0,y,x1,y,.7,.75,'blad',5200,.04)
 # ---------------------------------------------------------------- lucht: Nishita, met wolken in beeld
@@ -142,4 +142,7 @@ no=nw('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=.62; no.inputs['De
 mx=nw('ShaderNodeMix'); mx.data_type='RGBA'; nt.links.new(mr.outputs[0],mx.inputs[0]); nt.links.new(s.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(7.2,7.5,8.0,1); lp=nw('ShaderNodeLightPath'); m2=nw('ShaderNodeMix'); m2.data_type='RGBA'; nt.links.new(lp.outputs['Is Diffuse Ray'],m2.inputs[0]); nt.links.new(mx.outputs[2],m2.inputs[6]); nt.links.new(s.outputs[0],m2.inputs[7])
 nt.links.new(m2.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=.13
 c=bpy.data.cameras.new('c'); o=bpy.data.objects.new('c',c); sc.collection.objects.link(o); sc.camera=o; o.location=pos; o.rotation_euler=(Vector(doel)-Vector(pos)).to_track_quat('-Z','Y').to_euler(); c.sensor_fit='VERTICAL'; c.angle=math.radians(hoek); c.clip_end=2000
+if A.camera=='foto1962' and A.pos is None:                          # teruggerekende camera (ook verschoven beeldvlak)
+    import json as js; f_=js.load(open(R+'/scripts/fotocamera.json'))['foto1962']; ya,pi_,ro=f_['yaw'],f_['pit'],f_['rol']; F=Vector((math.sin(ya)*math.cos(pi_),math.cos(ya)*math.cos(pi_),math.sin(pi_))); rr=Vector((math.cos(ya),-math.sin(ya),0)); uu_=rr.cross(F); r2=rr*math.cos(ro)+uu_*math.sin(ro); u2=uu_*math.cos(ro)-rr*math.sin(ro)
+    from mathutils import Matrix; o.location=f_['pos']; o.rotation_euler=Matrix((r2,u2,-F)).transposed().to_euler(); c.angle=math.radians(f_['hoek']); c.shift_y=f_['sv']; c.shift_x=f_['sh']
 x,y=map(int,A.formaat.split('x')); sc.render.resolution_x=x; sc.render.resolution_y=y; sc.render.engine='CYCLES'; sc.cycles.samples=A.samples; sc.cycles.use_denoising=True; sc.cycles.max_bounces=8; sc.cycles.transparent_max_bounces=12; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=A.licht; sc.render.filepath=A.uit or R+'/renders/%s.png'%A.camera; bpy.ops.render.render(write_still=True)

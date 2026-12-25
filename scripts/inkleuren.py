@@ -1,7 +1,7 @@
 """In de FreeCAD-Python-console: exec(open(__import__('os').path.expanduser('~/Programming/thalia/scripts/inkleuren.py')).read())
 Opent model/<NAAM>.FCStd, geeft elk object zijn kleur (eigenschap Kleur -> kleuren.json) en slaat op."""
 import FreeCAD as App, FreeCADGui as Gui, json, time
-_t=time.time(); _N=globals().get('NAAM','Thalia'); _D=_N; _R=__import__('os').path.expanduser('~/Programming/thalia')
+_t=time.time(); _N='Thalia'; _D=_N; _R=__import__('os').path.expanduser('~/Programming/thalia')
 _d=App.listDocuments().get(_D) or App.openDocument(_R+'/model/%s.FCStd'%_N); print('open %.0fs'%(time.time()-_t))
 _d.UndoMode=0; _K=json.load(open(_R+'/scripts/kleuren.json'))
 for _o in _d.Objects:

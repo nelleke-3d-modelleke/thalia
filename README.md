@@ -14,15 +14,16 @@ Feestgebouw aan de Parade (nu Thaliaplein), gebouwd in 1883 naar ontwerp van C.P
 - `referentie/`: RCE-foto 20033388 (G. Dukker, 1962, CC BY-SA 4.0), prentbriefkaart 1900 (Carthalia, alleen voor eigen gebruik).
 
 ## Hoe gemeten
-Er zijn geen bouwtekeningen gevonden. De camera van de RCE-foto is teruggerekend uit de symmetrie van de gevel; de schaal komt uit de topografische kaart van 1915 (voorbouw ca. 36 m, zaal tot ca. 26 m diep). Binnen het gevelvlak klopt het model op enkele centimeters met de foto, maar de absolute schaal is niet nauwkeuriger dan ca. 5%.
+Er zijn geen bouwtekeningen gevonden. De camera van de RCE-foto is samen met de gevelmaten opgelost uit ruim veertig punten links en rechts in de gevel (`scripts/fotocamera.json`); de schaal komt uit de topografische kaart van 1915 (voorbouw ca. 36 m, zaal tot ca. 26 m diep). Binnen het gevelvlak klopt het model op enkele centimeters met de foto, maar de absolute schaal is niet nauwkeuriger dan ca. 5%. Dieptes (terugsprong van de vleugels 1,55 m, loggia 1,45 m) komen uit één foto en zijn op ca. 0,3 m nauwkeurig.
 
 ## Zeker (foto 1962)
-Hele voorgevel: torens met medaillons, balkons en plaquettes, grote boog met loggia, gestreept metselwerk, ijzeren kolommen met glazen entree, vleugels met lunetvensters, lieren, lauwertakken, consoles, segmentfrontons, luifels met geschulpte rand, bordessen, terras en lantaarn. Schuine daklijn van de zaal.
+Hele voorgevel: torens met medaillons, balkons en plaquettes, grote boog met loggia, gestreept metselwerk, ijzeren kolommen met glazen entree, vleugels met lunetvensters, lieren, lauwertakken, consoles, segmentfrontons, luifels met geschulpte rand, bordessen, terras en lantaarn. Drie speklagen in de loggia, het balkon tussen de pijlers, medaillons met bladwaaiers op de torens (op de zijkant alleen een kale ring), zijmuur van de zaal gelijk met de toren.
 
 ## Aangenomen
 - Zijgevels, achtergevel en zaal (vensters, lisenen, achterdeur): geen foto's gevonden.
 - Kleuren: beide foto's zijn zwart-wit. Crème pleisterwerk, rode baksteen, donkerbruin hout, grijze leien.
-- Wie op de medaillons staan is onbekend: algemene borstbeelden. Ornament rond de fronton-top zit op de foto achter bladeren.
+- Wie op de medaillons staan is onbekend: algemene borstbeelden. Het ornament rond de fronton-top zit op de foto grotendeels achter bladeren; de ranken over de boog zijn daar aangevuld.
+- De zaal wordt pas achter de vleugels breder (kaart); de plaats van die overgang is niet te zien.
 - Plaats op de kaart: +-10 m. Plaats en aantal schoorstenen op de zaal.
 - Weggelaten: bakstenen aanbouw rechts van de voorgevel (maar half op de foto) en vlaggenmasten van 1900.
 - Bomen, hagen, gevallen blad en gazons staan alleen in de renders.
