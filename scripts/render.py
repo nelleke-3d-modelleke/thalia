@@ -100,7 +100,7 @@ for i,(naam,k) in enumerate(json.loads(str(Z['meta']))):
 bpy.ops.mesh.primitive_plane_add(size=900,location=(0,0,-.022)); bpy.context.object.data.materials.append(mat('klinker'))
 bpy.ops.mesh.primitive_plane_add(size=1); o_=bpy.context.object; o_.scale=(66,42,1); o_.location=(4,-25,-.014); o_.data.materials.append(mat('halfverharding'))
 for x,y,a,b in((-12,-20,9,8),(-2,-34,13,8),(28,-37,9,6),(-24,-32,6,9)): t_=np.arange(48)*math.pi/24; obj('gazon',np.c_[x+a*np.cos(t_)*(1+.12*np.sin(2*t_)),y+b*np.sin(t_),np.full(48,-.004)],np.arange(48).reshape(1,-1),'gras')
-g_=np.random.default_rng(4); n_=9000; p_=np.c_[g_.uniform(-28,38,n_),g_.uniform(-46,-5,n_)]; a_=g_.uniform(0,6.3,n_); s_=g_.uniform(.03,.075,n_); v_=np.stack([np.c_[p_[:,0]+s_*np.cos(a_+k*math.pi/2)*(1 if k%2 else 1.4),p_[:,1]+s_*np.sin(a_+k*math.pi/2),g_.uniform(.0,.03,n_)+(.0)] for k in range(4)],1); ok_=~((p_[:,0]>7)&(p_[:,1]>-15.3)); v_=v_[ok_]; obj('gevallen blad',v_.reshape(-1,3),np.arange(4*len(v_)).reshape(-1,4),'herfst')
+g_=np.random.default_rng(4); n_=9000; p_=np.c_[g_.uniform(-28,38,n_),g_.uniform(-46,-5,n_)]; a_=g_.uniform(0,6.3,n_); s_=g_.uniform(.03,.075,n_); v_=np.stack([np.c_[p_[:,0]+s_*np.cos(a_+k*math.pi/2)*(1 if k%2 else 1.4),p_[:,1]+s_*np.sin(a_+k*math.pi/2),g_.uniform(.0,.03,n_)+(.0)] for k in range(4)],1); ok_=~((p_[:,0]>3.5)&(p_[:,1]>-7.4))&~((p_[:,1]>-11.8)&(g_.uniform(0,1,n_)<.85)); v_=v_[ok_]; obj('gevallen blad',v_.reshape(-1,3),np.arange(4*len(v_)).reshape(-1,4),'herfst')
 # ---------------------------------------------------------------- aankleding
 def rot(t,s=1.,x=0,y=0,z=0): c,q=math.cos(t)*s,math.sin(t)*s; return np.array([[c,-q,0,x],[q,c,0,y],[0,0,s,z],[0,0,0,1.]])
 def blaadjes(C,n,maat):                          # n blaadjes (vierhoeken) rond middelpunten C (x,y,z,straal)
@@ -130,9 +130,9 @@ if not A.kaal:
             t=i*2.4; el=g.uniform(.45,1.3); L=g.uniform(5.2,7.6)*s; m=np.array([x+math.cos(t)*L*.42*math.cos(el),y+math.sin(t)*L*.42*math.cos(el),z+5+L*.42*math.sin(el)]); e=np.array([x+math.cos(t)*L*math.cos(el),y+math.sin(t)*L*math.cos(el),z+5.4+L*math.sin(el)]); st+=[tak((x,y,z+4.9),m,.2*s,.12*s,10),tak(m,e,.12*s,.03,8)]
             for k in range(4): q=e+g.normal(size=3)*1.4; st.append(tak(m+(e-m)*g.uniform(.3,.9),q,.04,.012,5)); C.append((*q,1.4))
         v,f=samen(st); obj('plataan takken',v,f,'plataan'); v,f=blaadjes(C,n,.105); obj('plataan blad',v,f,'blad2')
-    if not A.vrij: plataan(15.32,-7.42,.38,1.,34000,3); plataan(-25,-16,0,1.1,34000,5); plataan(27,-32,0,1.05,30000,8) if A.camera!='foto1962' else None
+    if not A.vrij: plataan(13.6,-3.5,.29,.9,34000,3); plataan(-25,-16,0,1.1,34000,5); plataan(27,-32,0,1.05,30000,8) if A.camera!='foto1962' else None
     boom('boom achter',10.,3.8,[rot(.4,1.,-30,-34,0),rot(2.2,.9,-14,-44,0),rot(1.,1.1,14,-47,0),rot(3.,.8,33,-8,0)],'blad',30000,.12)
-    for x0,x1,y in((-22.5,-15,-3.0),(-9.6,-7.4,-1.0),(20.5,23,1.0)): haagje(x0,y,x1,y,.7,.75,'blad',5200,.04)
+    for x0,x1,y in((-23.5,-19.2,-1.0),(20.5,23,1.0)): haagje(x0,y,x1,y,.7,.75,'blad',5200,.04)
 # ---------------------------------------------------------------- lucht: Nishita, met wolken in beeld
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']; s=nt.nodes.new('ShaderNodeTexSky')
 s.sky_type='NISHITA'; s.sun_elevation=math.radians(A.zon[1]); s.sun_rotation=math.radians(A.zon[0]); s.sun_size=math.radians(.9); s.sun_intensity=.75; s.air_density=1.; s.dust_density=1.2   # kompasrichting: 0=N, 90=O
