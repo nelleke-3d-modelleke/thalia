@@ -24,7 +24,7 @@ Hele voorgevel: torens met medaillons, balkons en plaquettes, grote boog met log
 - Kleuren: beide foto's zijn zwart-wit. Crème pleisterwerk, rode baksteen, donkerbruin hout, grijze leien.
 - Wie op de medaillons staan is onbekend: algemene borstbeelden. Het ornament rond de fronton-top zit op de foto grotendeels achter bladeren; de ranken over de boog zijn daar aangevuld.
 - De zaal wordt pas achter de vleugels breder (kaart); de plaats van die overgang is niet te zien.
-- Plaats op de kaart: +-10 m. Plaats en aantal schoorstenen op de zaal.
+- Plaats op de kaart: +-10 m. Plaats en aantal schoorstenen op de zaal. De rechtervleugel had er in 1962 een, de linker niet.
 - Weggelaten: bakstenen aanbouw rechts van de voorgevel (maar half op de foto) en vlaggenmasten van 1900.
 - Bomen, hagen, gevallen blad en gazons staan alleen in de renders.
 
