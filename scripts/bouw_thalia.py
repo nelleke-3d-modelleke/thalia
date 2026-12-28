@@ -422,8 +422,11 @@ log('zaal')
 # ================================================================ 4. daken
 m=lambda v:v/1000; hb=m(HB)+.42; hv=6.50; h0=[(p_,[(0,0,m(NOKZ),HEL,0),(0,0,m(NOKZ),-HEL,0)]) for p_ in([(-hv,m(TB)),(hv,m(TB)),(hv,m(YZ)+.05),(-hv,m(YZ)+.05)],[(-hb,m(YZ)),(hb,m(YZ)),(hb,m(HD)-.04),(-hb,m(HD)-.04)])]
 x0,x1,ya,yb=5.2,m(XW)+.5,m(S)-.5,m(Y1)+.35; ym=(ya+yb)/2; ZV=8.5; XN=15.17; tz=(ZV-6.85)/(ym-ya); tx=(ZV-6.85)/(x1-XN);   # [F] nok en begin van het schild van de foto, met de nieuwe diepte
-vl=lambda e:([(e*x0,ya),(e*x1,ya),(e*x1,yb),(e*x0,yb)][::e],[(0,ya,6.85,0,tz),(0,yb,6.85,0,-tz),(e*x1,0,6.85,-e*tx,0)])
+SGB=[(1.66,-.36),(1.53,-.23),(1.41,-.045)]      # uitsparing binnen de boog van het segmentfronton (halve breedte, diepte t.o.v. S), trapsgewijs met de profielen mee: het dak begint daar pas achter het gladde veld, anders liggen de leien ervoor
+_xa=m(AX[1]); _in=[(ya,)]+[(m(S)+d,) for _,d in SGB]; uits=[p for i_,(b,_) in enumerate(SGB) for p in((_xa-b,_in[i_][0]),(_xa-b,_in[i_+1][0]))]+[p for i_,(b,_) in reversed(list(enumerate(SGB))) for p in((_xa+b,_in[i_+1][0]),(_xa+b,_in[i_][0]))]
+vl=lambda e:(([(e*x0,ya)]+[(e*x,y) for x,y in uits]+[(e*x1,ya),(e*x1,yb),(e*x0,yb)])[::e],[(0,ya,6.85,0,tz),(0,yb,6.85,0,-tz),(e*x1,0,6.85,-e*tx,0)])
 dakunie('Dakschilden',h0+[vl(1),vl(-1)],6.81,'ruit',G4)
+zet('Segmentfronton - zinken strook',paar(comp([box(AX[1]-1000*b,AX[1]+1000*b,1000*_in[i_][0],1000*_in[i_+1][0],6810,6846) for i_,(b,_) in enumerate(SGB)])),G4,'zink')
 rt=m(xt)+.24; zt_=m(HT)+.03+HEL*rt; nr=14; tdak=[(rt,m(HD)-.05)]+[(rt*math.cos(a),m(yt)+rt*math.sin(a)) for a in np.linspace(0,math.pi,nr+1)]+[(-rt,m(HD)-.05)]; co_=math.cos(math.pi/nr/2)
 dakunie('Toneel - dak',[(tdak,[(0,m(yt),zt_,-HEL,0),(0,m(yt),zt_,HEL,0)]+[(0,m(yt),zt_,-HEL/co_*math.cos(a),-HEL/co_*math.sin(a)) for a in (np.arange(nr)+.5)*math.pi/nr])],m(HT)-.02,'ruit',G4); zet('Toneel - nok en makelaar',comp([buis((0,HD,1000*zt_+10),(0,yt,1000*zt_+10),55),draai([(95,0),(60,60),(40,240),(85,330),(0,430)]).translated(V(0,yt,1000*zt_-20))]),G4,'zink')
 zet('Dakschild voor',paar(pp(Polygon([(0,NOKZ),(3560,dakz(3560)),(3560,dakz(3560)-140),(0,NOKZ-140)]),YP-200,TB+40)),G4,'pan')
