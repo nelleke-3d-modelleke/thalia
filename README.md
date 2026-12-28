@@ -10,34 +10,45 @@
 Feestgebouw aan de Parade (nu Thaliaplein), gebouwd in 1883 naar ontwerp van C.P. van Genk, gesloopt in 1963. Alleen de buitenkant.
 
 - `model/Thalia.FCStd` – mm; x langs de voorgevel, y het gebouw in, z = 0 straat (ca. NAP + 8,5 m).
-- `scripts/`: `bouw.sh` (bouwt het model, ca. 20 s, FreeCAD moet draaien), `inkleuren.py` (in de FreeCAD-console), `renders.sh`, `haal_buurt.py` (buurpanden voor de renders; heeft internet nodig).
+- `scripts/`: `bouw.sh` (bouwt het model, ca. 45 s, FreeCAD moet draaien), `inkleuren.py` (in de FreeCAD-console), `renders.sh`, `haal_buurt.py` (buurpanden voor de renders; heeft internet nodig).
 - `referentie/`: RCE-foto 20033388 (G. Dukker, 1962, CC BY-SA 4.0), prentbriefkaart 1900 (Carthalia, alleen voor eigen gebruik).
 
 ## Hoe gemeten
-De camera van de RCE-foto is samen met de gevelmaten opgelost uit ruim veertig punten links en rechts in de gevel (`scripts/fotocamera.json`); de schaal komt uit de topografische kaart van 1915 (voorbouw ca. 36 m, zaal tot ca. 26 m diep). Binnen het gevelvlak klopt het model op enkele centimeters met de foto, maar de absolute schaal is niet nauwkeuriger dan ca. 5%. Dieptes (terugsprong van de vleugels 1,55 m, loggia 1,45 m) komen uit één foto en zijn op ca. 0,3 m nauwkeurig.
+Breedten en dieptes komen van de plattegrond uit het bouwdossier van 1882 (West-Brabants Archief, NL-0748-00069273, schaal 1:100): voorgevel 41,6 m, torens samen 14,8 m, vleugels 8,75 m diep en 2,75 m achter het torenvlak, zaal met gangen 19,4 m breed, totale diepte 39 m.
 
-De zijkanten en het dak komen uit foto's in de beeldbank van het [West-Brabants Archief](https://westbrabantsarchief.nl/collectie/beeldbank/) (collectie boz-0478): STHA054 (ca. 1885), een prentbriefkaart uit 1902, STHA036 (1910), STHA046 (1917), STHA030 en STHA051 (sloop, 1963). De camera's van drie daarvan zijn samen teruggerekend op de voorgevel. Die beelden zijn alleen gebruikt om van te meten en staan niet in deze map. Waar bronnen verschillen, telt de toestand van 1962.
+Op de kaart ligt het gebouw met de twee schuine tuinmuren langs de rooilijnen van de Koevoetstraat en de straat aan de noordkant. Muren en straten passen tot op 0,2 m op elkaar.
 
-Het bouwdossier uit 1882 (NL-0748-00069273, "bouwen concertzaal, NV Thalia") is nog niet ingezien.
+Hoogten en ornament komen uit de RCE-foto van 1962. De camera is op die maten teruggerekend (`scripts/fotocamera.json`); gemiddeld wijkt de gevel ruim één beeldpunt van de 3317 af. De foto's geven hoogten die 5% groter zijn dan je uit de breedten zou verwachten. Dat is overgenomen (onzekerheid ca. 3%), waardoor de rondbogen in het model iets hoger zijn dan een zuivere halve cirkel.
 
-## Zeker (foto 1962)
-Hele voorgevel: torens met medaillons, balkons en plaquettes, grote boog met loggia, gestreept metselwerk, ijzeren kolommen met glazen entree, vleugels met lunetvensters, lieren, lauwertakken, consoles, segmentfrontons, luifels met geschulpte rand, bordessen, terras en lantaarn. Speklagen in de loggia (onder drie, boven tussen de ramen), de ronde omlijsting in het middelste bovenraam, de schoorsteen op de rechtervleugel, het balkon tussen de pijlers, medaillons met bladwaaiers op de torens (op de zijkant alleen een kale ring), zijmuur van de zaal gelijk met de toren.
+Zijkanten en dak komen uit de beeldbank van het [West-Brabants Archief](https://westbrabantsarchief.nl/collectie/beeldbank/) (collectie boz-0478): STHA054 (ca. 1885), RPRA002 (1901, gezien vanaf de kerktoren), een prentbriefkaart uit 1902, STHA036 (1910), STHA046 (1917), STHA030 en STHA051 (sloop, 1963). Archiefbeelden en bouwtekening zijn alleen gebruikt om van te meten en staan niet in deze map. Waar bronnen verschillen, telt de toestand van 1962.
 
-## Uit de oudere foto's
-- Vleugels 5,45 m diep (+-0,15 m), met een gepleisterde zijgevel zonder vensters; kroonlijst en cordonlijst lopen om de hoek door.
-- Kopmuur aan het eind van het linker bordes, en een smal venster in de zijkant van de torens onder de luifel.
-- Vijf ronde ventilatiekappen op de nok van de zaal (+-0,5 m) en grotere laag op het dakvlak (+-1 m).
+`bouw_thalia.py` tekent nog in de maten van voor de plattegrond en rekent aan het eind alles om (`SCH`, `KZT`).
+
+## Muziekkiosk
+`scripts/kiosk.py`, eigen hoofdgroep `7 Muziekkiosk`: in FreeCAD met de spatiebalk aan en uit te zetten, op de pagina met de knop Kiosk, in de renders weg te laten met `--geen-kiosk`.
+
+- Toestand 1962, naar de foto van de Rijksdienst in het West-Brabants Archief (STHA060).
+- Details uit foto's in hetzelfde archief: lijstwerk, spitsen, hoekstijlen en lier uit RINR012 (1940, recht van voren), krullen, kolommen en de over elkaar liggende ruitplaten van het dak uit ST06887-25D (1976), baluster en leuning uit ST07875-16 (1977).
+- Bij een kaart in het archief staat dat de kiosk in 1883 is gebouwd en in 1963 gesloopt voor een nieuwe. Op een foto van 1976 staan zijn kolommen en lier nog op het plein, onder een eenvoudiger dakrand, en in 1983 staan de kolommen er nog. Het ijzerwerk is dus zeker tot 1983 gebleven. De kiosk die er nu staat is volgens de BAG uit 2007 en staat zo'n 6 m verderop.
+- Plek, draaiing en maat uit STHA060 en STHA054 (ca. 1885, kiosk en Thalia samen in beeld): plek ca. 2 m, maten ca. 7% onzeker. De kaart van 1915 en de Peperbus op de achtergrond van STHA060 passen daarbij.
+- Rond 1900 had de kiosk een balustrade en een ruitpatroon tot boven in de koepel. In 1962 waren dat een buisleuning en een gladde kap.
+- Aangenomen: de trap aan de kerkkant en alle kleuren.
+
+## Zeker
+- Voorgevel (foto 1962): torens, medaillons, balkons, grote boog met loggia, entree, vleugels met lunetvensters, lieren en lauwertakken, luifels, bordessen, terras en lantaarn.
+- Plattegrond (1882): zaal met gangen, rond toneel, twee kleedkamers met schuine gevel, achteringang met deur, toiletten, wasplaats, kelderingang en schuine tuinmuren.
+- Dak en zijmuur (1901): het zaaldak loopt door over de gangen, hoge bakstenen zijmuur met smalle ramen in paren, rechte topgevel achter, vijf kappen op de nok.
 
 ## Aangenomen
-- Achtergevel van de vleugels en de zaal (vensters, lisenen, achterdeur): geen foto's gevonden. Rechterzijgevel gelijk aan de linker.
-- Bakstenen aanbouw rechts: voorkant, hoogte en het begin van het raam van de foto; breedte, diepte en overige kanten aangenomen. De ijzeren overkapping rechts daarvan is weggelaten.
+- Alle hoogten aan de achterkant: toneel, kleedkamers, toiletten en tuinmuren, en de vorm van het toneeldak. Een foto van de achterkant is niet gevonden.
+- Dat de achterkant volgens de tekening is gebouwd en tot 1963 zo bleef.
+- Precieze plaats en vorm van de zijramen, en de ramen in de topgevel. Rechterzijgevel gelijk aan de linker.
+- Bakstenen aanbouw rechts: voorkant en hoogte van de foto; breedte, diepte en overige kanten aangenomen. De ijzeren overkapping rechts daarvan is weggelaten.
 - Of de lage ventilatiekappen op het dakvlak er in 1962 nog waren. De vulling van de ronde omlijsting in het bovenraam.
-- Kleuren: alle foto's zijn zwart-wit. Crème pleisterwerk, rode baksteen, donkerbruin hout, grijze leien.
-- Wie op de medaillons staan is onbekend: algemene borstbeelden. Het ornament rond de fronton-top zit op de foto grotendeels achter bladeren; het bladwerk is daar aangevuld.
-- De zaal wordt pas achter de vleugels breder (kaart); de plaats van die overgang is niet te zien.
-- Plaats op de kaart: +-10 m.
+- Kleuren: alle foto's zijn zwart-wit.
+- Wie op de medaillons staan is onbekend: algemene borstbeelden. Het ornament rond de fronton-top zit op de foto grotendeels achter bladeren en is aangevuld.
 - Weggelaten: vlaggenmasten, terrashekken en pinakels van rond 1900.
-- Bomen, hagen, gevallen blad en gazons staan alleen in de renders.
+- Bomen, hagen, gevallen blad en gazons staan alleen in de renders. De Peperbus op de achtergrond is een vereenvoudigde versie van [ons eigen model](https://github.com/nelleke-3d-modelleke/peperbus).
 
 ## Licentie
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.nl): vrij te gebruiken en aan te passen met naamsvermelding (*nelleke-3d-modelleke*), niet commercieel. Gemaakt met hulp van Claude.

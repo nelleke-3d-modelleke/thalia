@@ -3,9 +3,9 @@ Aankleding die NIET in het FreeCAD-model zit: buurpanden (3DBAG), bomen, beplant
 import argparse,json,math,os,bpy,numpy as np
 from mathutils import Vector, Matrix
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAM={'foto1962':((30.98,-38.91,1.46),(8.7,-5.75,3.95),23.1),'voorgevel':((0,-34,3.2),(0,0,5.2),40),'hoek_rechts':((25,-20,1.6),(5,0,5.2),42),'hoek_links':((-26,-19,1.6),(-5,0,5.2),42),'loggia':((3.6,-15.5,2.2),(-.6,0,6.6),42),'toren':((-1.5,-9,3.2),(-5.3,0,6.6),46),'vleugel':((15,-10.5,1.7),(12.2,1.9,4.0),44),'ornament':((10.6,-4.2,4.9),(10.3,1.9,5.1),36),'lucht_voor':((36,-40,30),(1,8,3),36),'lucht_achter':((-34,58,30),(0,13,4),36),'boven':((0,7.5,90),(0,7.51,0),34)}
+CAM={'kiosk_detail':((-3.2,-14,3.6),(-1.2,-20.6,5.3),40),'kiosk':((9.6,-7.2,2.3),(-1.9,-25,4.6),52),'plein':((22,-44,3.6),(2.5,-9,7),54),'foto1962':((21.2,-33.8,2.95),(5,0,5),35),'voorgevel':((0,-41,3.4),(0,0,6.2),39),'hoek_rechts':((29,-25,1.7),(5.5,0,6.2),41),'hoek_links':((-30,-24,1.7),(-5.5,0,6.2),41),'loggia':((4.1,-17.6,2.4),(-.6,0,7.9),43),'toren':((-1.7,-10.2,3.6),(-6,0,7.8),47),'vleugel':((17,-11.5,1.8),(13.8,2.7,4.8),45),'ornament':((12,-4,5.8),(11.6,2.9,6.1),36),'lucht_voor':((37,-66,37),(0,2,3),39),'lucht_achter':((-40,76,36),(0,18,3),35),'achter':((-14,64,13),(0,27,4.5),42),'boven':((0,4.5,150),(0,4.51,0),34)}
 P=lambda t:tuple(map(float,t.split(',')))
-a=argparse.ArgumentParser(); a.add_argument('--camera',default='foto1962',choices=CAM); a.add_argument('--pos',type=P); a.add_argument('--doel',type=P); a.add_argument('--hoek',type=float); a.add_argument('--samples',type=int,default=48); a.add_argument('--formaat',default='1400x1000'); a.add_argument('--zon',type=P,default=(150,38)); a.add_argument('--licht',type=float,default=-.12); a.add_argument('--kaal',action='store_true'); a.add_argument('--vrij',action='store_true',help='zonder de platanen voor de gevel'); a.add_argument('--uit'); A=a.parse_args()
+a=argparse.ArgumentParser(); a.add_argument('--camera',default='foto1962',choices=CAM); a.add_argument('--pos',type=P); a.add_argument('--doel',type=P); a.add_argument('--hoek',type=float); a.add_argument('--samples',type=int,default=48); a.add_argument('--formaat',default='1400x1000'); a.add_argument('--zon',type=P,default=(150,38)); a.add_argument('--licht',type=float,default=-.12); a.add_argument('--kaal',action='store_true'); a.add_argument('--vrij',action='store_true',help='zonder de platanen voor de gevel'); a.add_argument('--geen-kiosk',action='store_true',help='zonder de muziekkiosk op het plein'); a.add_argument('--uit'); A=a.parse_args()
 pos,doel,hoek=CAM[A.camera]; pos=A.pos or pos; doel=A.doel or doel; hoek=A.hoek or hoek; rng=np.random.default_rng(7)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 K=json.load(open(R+'/scripts/kleuren.json')); K.update(grond=[.40,.36,.32],gevelb=[.52,.48,.41],herfst=[.56,.40,.13],olijf=[.30,.34,.23],gevelr=[.4,.27,.2],gevelw=[.80,.78,.72],gevelc=[.72,.67,.56],dakrood=[.38,.17,.11],dakplat=[.30,.30,.30],blad=[.19,.28,.085],blad2=[.25,.33,.10],stam=[.25,.21,.17],plataan=[.50,.48,.38],lavendel=[.36,.27,.55],steel=[.30,.36,.20],roos=[.85,.55,.55],lamp=[.95,.93,.85],lantgroen=[.05,.12,.10],terracotta=[.55,.32,.22])
@@ -83,16 +83,16 @@ def obj(naam,v,f,k,mats=None,attr=None):
 Z=np.load(R+'/renders/scene.npz'); ROND=('Lantaarn','kolom','Kolom','Regenpijp','Vorsten','borstbeeld','Rozet','Luifelkolom','stijl','Schoorsteenpot','archivolt','tak','krans','palmet','ornament','planten','kap')
 for i,(naam,k) in enumerate(json.loads(str(Z['meta']))):
     v,f=Z['v%d'%i]/1000,Z['f%d'%i]
-    if not len(f): continue
+    if not len(f) or A.geen_kiosk and naam.startswith('Muziekkiosk'): continue
     if k[-1].isdigit() or any(w in naam for w in('Beeld','beeld','leeuw','tak','krans','palmet','blad','schelp')): u,inv=np.unique(np.round(v,4),axis=0,return_inverse=True); f=inv.reshape(-1)[f]; v=u      # losse stenen als eilandjes
     mm=[]
     for m in Z['m%d'%i]: m=m.copy(); m[:3,3]/=1000; mm.append(m)
     me=obj(naam,v,f,k,mm)
     if any(r in naam for r in ROND): me.shade_auto_smooth(angle=.7) if hasattr(me,'shade_auto_smooth') else (me.shade_smooth(),me.set_sharp_from_angle(angle=.6))
 bpy.ops.mesh.primitive_plane_add(size=900,location=(0,0,-.022)); bpy.context.object.data.materials.append(mat('klinker'))
-bpy.ops.mesh.primitive_plane_add(size=1); o_=bpy.context.object; o_.scale=(66,42,1); o_.location=(4,-25,-.014); o_.data.materials.append(mat('halfverharding'))
-for x,y,a,b in((-12,-20,9,8),(-2,-34,13,8),(28,-37,9,6),(-24,-32,6,9)): t_=np.arange(48)*math.pi/24; obj('gazon',np.c_[x+a*np.cos(t_)*(1+.12*np.sin(2*t_)),y+b*np.sin(t_),np.full(48,-.004)],np.arange(48).reshape(1,-1),'gras')
-g_=np.random.default_rng(4); n_=9000; p_=np.c_[g_.uniform(-28,38,n_),g_.uniform(-46,-5,n_)]; a_=g_.uniform(0,6.3,n_); s_=g_.uniform(.03,.075,n_); v_=np.stack([np.c_[p_[:,0]+s_*np.cos(a_+k*math.pi/2)*(1 if k%2 else 1.4),p_[:,1]+s_*np.sin(a_+k*math.pi/2),g_.uniform(.0,.03,n_)+(.0)] for k in range(4)],1); ok_=~((p_[:,0]>3.5)&(p_[:,1]>-7.4))&~((p_[:,1]>-11.8)&(g_.uniform(0,1,n_)<.85)); v_=v_[ok_]; obj('gevallen blad',v_.reshape(-1,3),np.arange(4*len(v_)).reshape(-1,4),'herfst')
+bpy.ops.mesh.primitive_plane_add(size=1); o_=bpy.context.object; o_.scale=(74,48,1); o_.location=(4,-31,-.014); o_.data.materials.append(mat('halfverharding'))
+for x,y,a,b in((-18,-33,8,8),(-2,-45,13,7),(30,-47,9,5),(-26,-41,6,9)): t_=np.arange(48)*math.pi/24; obj('gazon',np.c_[x+a*np.cos(t_)*(1+.12*np.sin(2*t_)),y+b*np.sin(t_),np.full(48,-.004)],np.arange(48).reshape(1,-1),'gras')
+g_=np.random.default_rng(4); n_=9000; p_=np.c_[g_.uniform(-28,38,n_),g_.uniform(-54,-5,n_)]; a_=g_.uniform(0,6.3,n_); s_=g_.uniform(.03,.075,n_); v_=np.stack([np.c_[p_[:,0]+s_*np.cos(a_+k*math.pi/2)*(1 if k%2 else 1.4),p_[:,1]+s_*np.sin(a_+k*math.pi/2),g_.uniform(.0,.03,n_)+(.0)] for k in range(4)],1); ok_=~((p_[:,0]>3.5)&(p_[:,1]>-11.2))&~((p_[:,1]>-20.6)&(g_.uniform(0,1,n_)<.85)); v_=v_[ok_]; obj('gevallen blad',v_.reshape(-1,3),np.arange(4*len(v_)).reshape(-1,4),'herfst')
 # ---------------------------------------------------------------- aankleding
 def rot(t,s=1.,x=0,y=0,z=0): c,q=math.cos(t)*s,math.sin(t)*s; return np.array([[c,-q,0,x],[q,c,0,y],[0,0,s,z],[0,0,0,1.]])
 def blaadjes(C,n,maat):                          # n blaadjes (vierhoeken) rond middelpunten C (x,y,z,straal)
@@ -122,7 +122,7 @@ if not A.kaal:
             t=i*2.4; el=g.uniform(.45,1.3); L=g.uniform(5.2,7.6)*s; m=np.array([x+math.cos(t)*L*.42*math.cos(el),y+math.sin(t)*L*.42*math.cos(el),z+5+L*.42*math.sin(el)]); e=np.array([x+math.cos(t)*L*math.cos(el),y+math.sin(t)*L*math.cos(el),z+5.4+L*math.sin(el)]); st+=[tak((x,y,z+4.9),m,.2*s,.12*s,10),tak(m,e,.12*s,.03,8)]
             for k in range(4): q=e+g.normal(size=3)*1.4; st.append(tak(m+(e-m)*g.uniform(.3,.9),q,.04,.012,5)); C.append((*q,1.4))
         v,f=samen(st); obj('plataan takken',v,f,'plataan'); v,f=blaadjes(C,n,.105); obj('plataan blad',v,f,'blad2')
-    if not A.vrij: plataan(13.6,-3.5,.29,.9,34000,3); plataan(-25,-16,0,1.1,34000,5); plataan(27,-32,0,1.05,30000,8) if A.camera!='foto1962' else None
+    if not A.vrij: plataan(15.27,-5.77,.34,.95,34000,3); plataan(-27,-22,0,1.1,34000,5); plataan(31,-41,0,1.05,30000,8) if A.camera!='foto1962' else None
     boom('boom achter',10.,3.8,[rot(.4,1.,-30,-34,0),rot(2.2,.9,-14,-44,0),rot(1.,1.1,14,-47,0),rot(3.,.8,33,-8,0)],'blad',30000,.12)
     for x0,x1,y in((-23.5,-19.2,-1.0),): haagje(x0,y,x1,y,.7,.75,'blad',5200,.04)
 # ---------------------------------------------------------------- lucht: Nishita, met wolken in beeld
