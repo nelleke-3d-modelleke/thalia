@@ -124,7 +124,7 @@ if not A.kaal:
         v,f=samen(st); obj('plataan takken',v,f,'plataan'); v,f=blaadjes(C,n,.105); obj('plataan blad',v,f,'blad2')
     if not A.vrij: plataan(13.6,-3.5,.29,.9,34000,3); plataan(-25,-16,0,1.1,34000,5); plataan(27,-32,0,1.05,30000,8) if A.camera!='foto1962' else None
     boom('boom achter',10.,3.8,[rot(.4,1.,-30,-34,0),rot(2.2,.9,-14,-44,0),rot(1.,1.1,14,-47,0),rot(3.,.8,33,-8,0)],'blad',30000,.12)
-    for x0,x1,y in((-23.5,-19.2,-1.0),(20.5,23,1.0)): haagje(x0,y,x1,y,.7,.75,'blad',5200,.04)
+    for x0,x1,y in((-23.5,-19.2,-1.0),): haagje(x0,y,x1,y,.7,.75,'blad',5200,.04)
 # ---------------------------------------------------------------- lucht: Nishita, met wolken in beeld
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']; s=nt.nodes.new('ShaderNodeTexSky')
 s.sky_type='NISHITA'; s.sun_elevation=math.radians(A.zon[1]); s.sun_rotation=math.radians(A.zon[0]); s.sun_size=math.radians(.9); s.sun_intensity=.75; s.air_density=1.; s.dust_density=1.2   # kompasrichting: 0=N, 90=O
